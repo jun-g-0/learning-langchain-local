@@ -21,7 +21,9 @@ dependencies = [
     "langsmith>=0.3.2",
     "langgraph-checkpoint-sqlite>=2.0.3",
     "duckduckgo-search>=7.3.0",
-    "langgraph-cli>=0.1.73"
+    "langgraph-cli>=0.1.73",
+    "langchain-text-splitters>=0.2.1",
+    "jupyter>=1.1.1"
 ]
 
 [build-system]
