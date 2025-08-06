@@ -1,19 +1,14 @@
 from langchain_openai import ChatOpenAI
-from pydantic import BaseModel
-
+from langchain_core.pydantic_v1 import BaseModel
 
 class AnswerWithJustification(BaseModel):
-    """An answer to the user's question along with justification for the answer."""
-
+    '''ユーザーの質問への回答と、その回答の正当性（根拠）を含むデータモデル'''
     answer: str
-    """The answer to the user's question"""
+    '''ユーザーの質問への回答'''
     justification: str
-    """Justification for the answer"""
+    '''回答の正当性を示す根拠'''
 
-
-llm = ChatOpenAI(model="gpt-3.5", temperature=0)
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 structured_llm = llm.with_structured_output(AnswerWithJustification)
 
-response = structured_llm.invoke(
-    "What weighs more, a pound of bricks or a pound of feathers")
-print(response)
+structured_llm.invoke("""What weighs more, a pound of bricks or a pound of feathers""")

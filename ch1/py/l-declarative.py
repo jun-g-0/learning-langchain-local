@@ -1,25 +1,19 @@
 from langchain_openai.chat_models import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
-# the building blocks
-
-template = ChatPromptTemplate.from_messages(
-    [
-        ("system", "You are a helpful assistant."),
-        ("human", "{question}"),
-    ]
-)
+# 構成要素を定義する
+template = ChatPromptTemplate.from_messages([
+    ('system', 'You are a helpful assistant.'),
+    ('human', '{question}'),
+])
 
 model = ChatOpenAI()
 
-# combine them with the | operator
-
+# | 演算子で組み合わせる
 chatbot = template | model
 
-# use it
-
-response = chatbot.invoke({"question": "Which model providers offer LLMs?"})
-print(response.content)
+# 実行する
+chatbot.invoke({"question": "Which model providers offer LLMs?"})
 
 # streaming
 

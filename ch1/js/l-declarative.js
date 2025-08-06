@@ -1,34 +1,26 @@
 import { ChatOpenAI } from '@langchain/openai';
 import { ChatPromptTemplate } from '@langchain/core/prompts';
-import { RunnableLambda } from '@langchain/core/runnables';
 
-// the building blocks
-
+// 構成要素を定義する
 const template = ChatPromptTemplate.fromMessages([
   ['system', 'You are a helpful assistant.'],
   ['human', '{question}'],
 ]);
 
-const model = new ChatOpenAI({
-  model: 'gpt-3.5-turbo',
-});
+const model = new ChatOpenAI();
 
-// combine them in a function
-
+// 関数として組み合わせる
 const chatbot = template.pipe(model);
 
-// use it
-
-const response = await chatbot.invoke({
+// 実行する
+await chatbot.invoke({
   question: 'Which model providers offer LLMs?',
 });
-
-console.log(response);
 
 //streaming
 
-for await (const part of chatbot.stream({
+for await (const token of await chatbot.stream({
   question: 'Which model providers offer LLMs?',
 })) {
-  console.log(part);
+  console.log(token);
 }

@@ -2,8 +2,7 @@ import { ChatOpenAI } from '@langchain/openai';
 
 const model = new ChatOpenAI();
 
-const response = await model.invoke('Hi there!');
-console.log(response);
+const completion = await model.invoke('Hi there!');
 // Hi!
 
 const completions = await model.batch(['Hi there!', 'Bye!']);

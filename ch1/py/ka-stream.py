@@ -20,6 +20,7 @@ def chatbot(values):
     for token in model.stream(prompt):
         yield token
 
-
-for part in chatbot.stream({"question": "Which model providers offer LLMs?"}):
+for part in chatbot.stream({
+    "question": "Which model providers offer LLMs?"
+}):
     print(part)

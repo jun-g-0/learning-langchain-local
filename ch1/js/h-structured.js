@@ -3,19 +3,13 @@ import { z } from 'zod';
 
 const answerSchema = z
   .object({
-    answer: z.string().describe("The answer to the user's question"),
-    justification: z.string().describe('Justification for the answer'),
+    answer: z.string().describe('ユーザーの質問への回答'),
+    justification: z.string().describe(`回答の正当性を示す根拠`),
   })
-  .describe(
-    "An answer to the user's question along with justification for the answer."
-  );
+  .describe(`ユーザーの質問への回答と、その回答の正当性（根拠）を含むデータモデル`);
 
 const model = new ChatOpenAI({
-  model: 'gpt-3.5-turbo',
+  model: 'gpt-4o-mini',
   temperature: 0,
 }).withStructuredOutput(answerSchema);
-
-const response = await model.invoke(
-  'What weighs more, a pound of bricks or a pound of feathers'
-);
-console.log(response);
+await model.invoke('What weighs more, a pound of bricks or a pound of feathers');
