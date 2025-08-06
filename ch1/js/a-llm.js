@@ -1,6 +1,5 @@
-import { ChatOpenAI } from '@langchain/openai';
+import { OpenAI } from '@langchain/openai';
 
-const model = new ChatOpenAI({ model: 'gpt-3.5-turbo' });
+const model = new OpenAI({ model: 'gpt-4o-mini' });
 
-const response = await model.invoke('The sky is');
-console.log(response);
+await model.invoke('The sky is');

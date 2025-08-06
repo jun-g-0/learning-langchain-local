@@ -1,6 +1,5 @@
-from langchain_openai.chat_models import ChatOpenAI
+from langchain_openai.llms import OpenAI
 
-model = ChatOpenAI(model="gpt-3.5-turbo")
+model = OpenAI(model="gpt-4o-mini")
 
-response = model.invoke("The sky is")
-print(response.content)
+model.invoke("The sky is")

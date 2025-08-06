@@ -4,5 +4,4 @@ from langchain_core.messages import HumanMessage
 model = ChatOpenAI()
 prompt = [HumanMessage("What is the capital of France?")]
 
-response = model.invoke(prompt)
-print(response.content)
+model.invoke(prompt)
